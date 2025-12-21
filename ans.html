@@ -78,7 +78,19 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
-    .reply-text {
+    .click-indicator {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #ff2d55;
+        font-weight: 600;
+        animation: bounceIndicator 1.5s infinite;
+    }
+
+    @keyframes bounceIndicator {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
         max-width: 900px;
         font-size: 20px;
         color: #4d0026;
@@ -302,9 +314,8 @@ setInterval(createHearts, 300);
     matter more to me than anything else.
 </p>
 
-<button class="reply-btn" onclick="showPopup()">Reply Here 💬</button>
-
-<div class="popup" id="popupBox">
+        <button class="reply-btn" onclick="showPopup()">Reply Here 💬</button>
+        <div class="click-indicator">👆 Click me!</div><div class="popup" id="popupBox">
     <a href="https://www.instagram.com/ayushanand_1617?igsh=MTRzN245M2VqYmt0cA==" target="_blank">📸 Reply on Instagram</a>
     <a href="tel:+6200304086">📞 Call / Message Me</a>
     <button class="close-btn" onclick="hidePopup()">Close</button>

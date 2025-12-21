@@ -50,7 +50,19 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Paragraph text */
+    .click-indicator {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #ff2d55;
+        font-weight: 600;
+        animation: bounceIndicator 1.5s infinite;
+    }
+
+    @keyframes bounceIndicator {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
     .text {
         max-width: 900px;
         font-size: 20px;
@@ -197,7 +209,6 @@ setInterval(createHearts, 300);
 </p>
 
 <!-- 👑 QUEEN BUTTON (with redirect link) -->
-<a href="image.html" class="queen-btn">👑 </a>
-
-</body>
+        <a href="image.html" class="queen-btn">👑 </a>
+        <div class="click-indicator">👆 Click me!</div></body>
 </html>

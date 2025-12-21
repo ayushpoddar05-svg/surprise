@@ -51,6 +51,20 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
+    .click-indicator {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #ff2d55;
+        font-weight: 600;
+        animation: bounceIndicator 1.5s infinite;
+    }
+
+    @keyframes bounceIndicator {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
     /* Paragraph */
     .request-text {
         max-width: 900px;
@@ -236,7 +250,6 @@ setInterval(createHearts, 300);
 </div>
 
 <!-- LAST BUTTON (positioned outside box for better visibility) -->
-<a href="thank.html" class="last-btn">Last ➜</a>
-
-</body>
+        <a href="thank.html" class="last-btn">Last ➜</a>
+        <div class="click-indicator">👆 Click me!</div></body>
 </html>

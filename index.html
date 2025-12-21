@@ -154,6 +154,30 @@
         font-size:0.8rem;
     }
 
+    .click-indicator{
+        display:inline-block;
+        margin-top:0.5rem;
+        font-size:0.9rem;
+        color:#ff2d55;
+        font-weight:600;
+        animation:bounce 1.5s infinite;
+    }
+
+    @keyframes bounce{
+        0%, 100%{transform:translateY(0);}
+        50%{transform:translateY(-8px);}
+    }
+
+    .button-info{
+        background:rgba(255,45,85,0.08);
+        border-left:4px solid #ff2d55;
+        padding:1rem;
+        border-radius:8px;
+        margin-bottom:1.5rem;
+        font-size:0.95rem;
+        color:#333;
+    }
+
     /* ===== RESPONSIVE BREAKPOINTS ===== */
 
     /* Tablets / small laptops */
@@ -253,12 +277,16 @@ setInterval(createHeart,300);
 
 <main class="d-flex align-items-center justify-content-center min-vh-100">
     <div class="box animate-pop text-center mx-3">
+        <div class="button-info">
+            ✨ <strong>All buttons are active!</strong> Click any button to explore more content and continue the journey.
+        </div>
         <h1 class="big">Hi — I want to tell you something</h1>
         <p class="muted">Before we begin, please click the button below.</p>
 
         <a class="btn btn-beauty btn-pulse mt-3" href="mood.html">
             Continue <span class="ms-2">💕</span>
         </a>
+        <div class="click-indicator">👆 Click me!</div>
 
         <p class="small text-muted mt-3">— Ayush</p>
     </div>

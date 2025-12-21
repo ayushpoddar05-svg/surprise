@@ -31,6 +31,20 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
+    .click-indicator {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #ff2d55;
+        font-weight: 600;
+        animation: bounceIndicator 1.5s infinite;
+    }
+
+    @keyframes bounceIndicator {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
     /* Tree layout container */
     .tree-container {
         display: flex;
@@ -255,6 +269,7 @@
 
     <!-- MORE BUTTON -->
     <a href="ans.html" class="more-btn">More ➜</a>
+    <div class="click-indicator">👆 Click me!</div>
 </div>
 
 </body>
