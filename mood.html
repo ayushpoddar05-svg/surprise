@@ -287,25 +287,55 @@
         color: #ff0055;
         font-size: 20px;
         font-weight: bold;
-        border: 2px solid rgba(255, 0, 85, 0.3);
+        border: 3px solid #ff0055;
         border-radius: 35px;
         cursor: pointer;
         text-decoration: none;
         display: none; /* Hidden until message appears */
-        animation: bounce 2s infinite, buttonGlow 2s ease-in-out infinite;
+        animation: bounce 2s infinite, buttonGlow 2s ease-in-out infinite, pulseHighlight 1.5s ease-in-out infinite;
         box-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
                     0 0 40px rgba(255, 0, 85, 0.4),
-                    inset 0 0 10px rgba(255, 255, 255, 0.5);
+                    inset 0 0 10px rgba(255, 255, 255, 0.5),
+                    0 0 60px rgba(255, 0, 85, 0.8);
         z-index: 10;
         transition: all 0.3s ease;
         backdrop-filter: blur(10px);
     }
 
+    @keyframes pulseHighlight {
+        0%, 100% { 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                        0 0 40px rgba(255, 0, 85, 0.4),
+                        inset 0 0 10px rgba(255, 255, 255, 0.5),
+                        0 0 60px rgba(255, 0, 85, 0.8);
+        }
+        50% { 
+            box-shadow: 0 0 30px rgba(255, 255, 255, 1),
+                        0 0 60px rgba(255, 0, 85, 0.8),
+                        inset 0 0 15px rgba(255, 255, 255, 0.8),
+                        0 0 80px rgba(255, 0, 85, 1);
+        }
+    }
+
     #whyBtn:hover {
-        transform: translateX(-50%) scale(1.1);
-        box-shadow: 0 0 30px rgba(255, 255, 255, 1),
-                    0 0 60px rgba(255, 0, 85, 0.6);
+        transform: translateX(-50%) scale(1.15);
+        box-shadow: 0 0 40px rgba(255, 255, 255, 1),
+                    0 0 80px rgba(255, 0, 85, 1),
+                    inset 0 0 20px rgba(255, 255, 255, 1),
+                    0 0 100px rgba(255, 0, 85, 1);
         background: linear-gradient(135deg, #ffffff, #ffe5f0);
+    }
+
+    /* Highlight label for Why button */
+    #whyBtn::before {
+        content: "👉 ";
+        margin-right: 5px;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
     }
 
     @keyframes bounce {
